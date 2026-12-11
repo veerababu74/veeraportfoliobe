@@ -87,7 +87,7 @@ def main():
             "FastAPI & FastMCP servers exposing standardized tools and enterprise APIs to LLMs",
             "GenAI evaluation, hallucination detection, prompt injection mitigation & observability",
             "Azure AI (OpenAI, AI Foundry, AI Search, Vision, Key Vault) & Google Vertex AI (Gemini, Imagen, Veo)",
-            "Microsoft Azure Certified (AZ-900, AI-900, AI-102)",
+            "Microsoft Certified: Azure Fundamentals (AZ-900) and Azure AI Fundamentals (AI-900)",
         ],
     }
     updated_about.pop("updated_at", None)
