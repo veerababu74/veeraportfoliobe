@@ -15,6 +15,7 @@ router = APIRouter(prefix="/api/profile", tags=["Profile"])
 
 
 # ─── Profile ───
+@router.get("", response_model=Profile, include_in_schema=False)
 @router.get("/", response_model=Profile)
 async def get_profile():
     db = get_db()

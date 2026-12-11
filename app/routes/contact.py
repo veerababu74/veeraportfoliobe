@@ -13,6 +13,7 @@ def serialize_doc(doc):
     return doc
 
 
+@router.post("", include_in_schema=False)
 @router.post("/")
 async def submit_contact(data: ContactMessageCreate):
     """Public endpoint: visitors can send contact messages."""
