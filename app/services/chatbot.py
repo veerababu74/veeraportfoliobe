@@ -35,69 +35,57 @@ DEFAULT_SYSTEM_PROMPT = (
 )
 
 # ─── Fallback Resume Data (used when Pinecone has no data or fails) ───
+# Kept in sync with the latest resume (see scripts/reload_chatbot_vectors.py).
 FALLBACK_RESUME_CHUNKS = [
-    "VEERABABU PILLI is a Python & GenAI Developer based in Hyderabad, India. "
-    "Contact: pveerababu199966@gmail.com, +91 9666947399.",
-    "PROFESSIONAL SUMMARY: Python & GenAI Developer with 4+ years of experience at Tata Consultancy Services, "
-    "specializing in building production-grade Generative AI and Machine Learning solutions for enterprise CPG "
-    "marketing applications. Expertise in Azure AI (Azure OpenAI, AI Foundry, AI Search, Vision, Storage, App Services), "
-    "Azure Agent Framework, MCP Servers, and Google Vertex AI Studio. Proficient in designing scalable RESTful APIs "
-    "using FastAPI and Flask, and developing advanced agentic AI systems using LangChain, LangGraph, RAG, and Graph RAG pipelines.",
-    "KEY ACHIEVEMENTS: Delivered measurable impact including 30% reduction in agency costs, "
-    "70% reduction in manual effort, and 40% improvement in domain-specific query accuracy.",
-    "WORK EXPERIENCE: Tata Consultancy Services, Python & GenAI Developer (05/2022 – Present, Hyderabad, India). "
-    "Designed and developed scalable RESTful APIs using FastAPI and Flask to expose GenAI and ML capabilities, "
-    "including image generation, RAG-based chatbots, video generation, and social caption automation for enterprise applications.",
-    "TCS RESPONSIBILITIES: Provisioned and managed Azure AI Foundry environments, deploying and integrating "
-    "Azure OpenAI models (GPT-4, GPT-3.5) into production pipelines with version control, quota optimization, "
-    "and secure endpoint configurations. Built end-to-end Azure AI solutions leveraging Azure OpenAI, Azure AI Search, "
-    "Azure Vision, Azure Storage, and Azure App Service with secrets management using Azure Key Vault.",
-    "TCS RAG & AGENTIC AI WORK: Architected and deployed production-grade RAG and Graph RAG pipelines using "
-    "Azure AI Search (hybrid BM25 + vector search), LangChain, and LlamaIndex, improving domain-specific query accuracy "
-    "by up to 40%. Orchestrated agentic AI workflows using LangGraph, enabling autonomous decision-making and "
-    "coordination across multi-step, multi-tool pipelines, significantly reducing manual intervention.",
-    "TCS MULTIMODAL & MCP WORK: Integrated Google Vertex AI (Gemini, Imagen, Veo) for multi-modal content generation "
-    "(text, image, video), and combined with Azure OpenAI to design hybrid-cloud GenAI architectures. Applied advanced "
-    "prompt engineering techniques (chain-of-thought, few-shot, structured outputs). Leveraged MCP (Model Context Protocol) "
-    "servers by designing, building, and deploying MCP services using the FastMCP framework on Azure App Service.",
-    "SKILLS - Programming Languages: Python. Machine Learning: Linear Regression, Logistic Regression, Decision Trees, "
-    "Random Forest, XGBoost. Frameworks & Libraries: FastAPI, Flask, LangChain, LangGraph, Azure Agent Framework, "
-    "NumPy, Pandas, Scikit-learn, FastMCP.",
-    "SKILLS - Cloud & Databases: Microsoft Azure (Azure OpenAI, AI Foundry, AI Search, Vision, App Services), "
-    "Google Cloud (Vertex AI). Databases: MySQL, MongoDB, Vector Databases (FAISS, ChromaDB, Azure AI Search). "
-    "Tools & DevOps: Git, Azure DevOps.",
-    "SKILLS - GenAI & Agentic AI: GPT (OpenAI), Gemini (Google), RAG, Graph RAG, Prompt Engineering. "
-    "LLM Agents, Multi-Agent Systems, Tool Calling, Function Calling, Agent Orchestration (LangGraph), "
-    "MCP (Model Context Protocol) Servers.",
-    "EDUCATION: Bachelor of Technology - Electronics & Communication Engineering (B.Tech ECE), "
-    "VSM College of Engineering, Ramachandrapuram.",
-    "PROJECT - CPG GenAI Marketing & Content Generation Suite: Technologies: Python, FastAPI, Azure OpenAI GPT-4, "
-    "Google Imagen3, Nanobanana, Google Veo, FFmpeg. Built Python (FastAPI) backend APIs with a custom prompt "
-    "generator and GPT-4 integration to enforce brand guidelines for image creation, reducing agency costs by 30%. "
-    "Automated product image placement on AI-generated backgrounds using Nanobanana with embedded metadata, "
-    "decreasing manual effort by 60% and improving tagging accuracy by 40%.",
-    "PROJECT - Social Caption Automation: Developed backend pipelines in Python to analyze real-time "
-    "voice-of-consumer (VoC) data and generate platform-specific captions using GenAI models aligned with "
-    "social sentiment and consumer preferences. Automated multi-platform caption creation (Instagram, LinkedIn, "
-    "TikTok, Twitter) by embedding consumer insights and brand personality, increasing social media engagement "
-    "by 45% and reducing manual effort by 70%.",
-    "PROJECT - Video Generation & AI Timeline Automation: Developed a backend video generation module with "
-    "a prompt-engineering pipeline to convert user input into structured prompts, automate chapter extraction, "
-    "and assemble long-form videos using FFmpeg and AI-suggested timestamps. Designed capabilities to merge "
-    "multiple video clips into continuous long-form content, reducing video production turnaround by 50%.",
-    "PROJECT - Marketing Assistant Bot (RAG-Powered): Technologies: Python, Azure AI Search, Azure OpenAI GPT-4, "
-    "LangChain, Hybrid Search, Azure Semantic Ranking. Developed a production-grade RAG-powered marketing assistant "
-    "for enterprise teams to generate marketing briefs and extract geo-specific insights. Implemented hybrid search "
-    "with Azure Semantic Ranking and GPT-4-based re-ranking using Reciprocal Rank Fusion (RRF).",
-    "PROJECT - Agentic AI Workflow Builder: Technologies: Python, FastAPI, LangGraph, Custom Agent Orchestration. "
-    "Developed backend APIs using FastAPI to orchestrate multi-step AI agent workflows. Architected a modular "
-    "backend system supporting plug-and-play agent extensions, reducing feature delivery time by 25%.",
-    "PROJECT - Code Detection & Data Security Layer: Technologies: Python, Scikit-learn, ML Classification, FastAPI. "
-    "Designed a multi-class ML classification system to detect programming language content within user inputs. "
-    "Built a large-scale custom dataset (~1M samples). Deployed as FastAPI-based security middleware protecting "
-    "proprietary code assets for 20+ internal team members, preventing accidental IP leakage to third-party LLM providers.",
-    "CERTIFICATIONS: Microsoft Certified: Azure Fundamentals (AZ-900), "
-    "Microsoft Certified: Azure AI Fundamentals (AI-900), Microsoft Certified: Azure AI.",
+    "VEERABABU PILLI is a Generative AI and Python Developer based in Hyderabad, India. "
+    "Contact: pveerababu199966@gmail.com, +91 9666947399, linkedin.com/in/veerababu-pilli-44b3991b0, "
+    "github.com/veerababu74. Professional summary: 4.5+ years of professional experience in software engineering, "
+    "backend development, and AI-powered application development. Experienced in building LLM applications, "
+    "Retrieval-Augmented Generation (RAG) pipelines, multi-agent workflows, and scalable REST APIs using Python, "
+    "FastAPI, LangChain, and LangGraph. Hands-on experience with Azure OpenAI, Azure AI Foundry, Azure AI Search, "
+    "Google Vertex AI, and Model Context Protocol (MCP). Skilled in hybrid retrieval, agent orchestration, prompt "
+    "engineering, structured outputs, API security, and Generative AI evaluation.",
+    "PROFESSIONAL EXPERIENCE - Senior Software Engineer at PwC India, Hyderabad, India (09/2026 - Present). "
+    "Designed and prototyped Generative AI and Agentic AI workflows using Python, LangChain, and LangGraph, focusing "
+    "on modular architecture, scalability, and maintainability. Developed proof-of-concept multi-agent workflows with "
+    "agent orchestration, dynamic routing, tool calling, shared state management, and human-in-the-loop mechanisms. "
+    "Designed RAG-based solutions with document processing, embeddings, hybrid retrieval, contextual grounding, and "
+    "structured response generation. Integrated LLM-powered workflows with FastAPI REST APIs and external tools using "
+    "Model Context Protocol (MCP). Developed evaluation approaches for Generative AI applications covering response "
+    "accuracy, groundedness, hallucination detection, retrieval quality, and agent task completion. Designed "
+    "reliability and security mechanisms for agentic workflows, including exception handling, retry strategies, "
+    "checkpointing, prompt injection mitigation, and tool authorization. Explored AI workflow observability through "
+    "execution tracing, token usage, latency monitoring, and agent performance evaluation.",
+    "PROFESSIONAL EXPERIENCE - Python & GenAI Developer at Tata Consultancy Services, Hyderabad, India "
+    "(05/2022 - 09/2026). Converted business requirements into Python modules with clear separation between data "
+    "processing, AI/ML logic, and API layers, and enforced data integrity using Pydantic schemas. Designed and built "
+    "REST APIs using FastAPI that connect business logic to GenAI and ML models. Ensured API security and reliability "
+    "with request validation, error handling, authentication, and middleware. Integrated APIs with MySQL and MongoDB "
+    "for structured and unstructured AI data. Provisioned and managed Azure AI Foundry environments, deploying Azure "
+    "OpenAI and other LLMs with version control, quota optimization, and secure endpoints. Built end-to-end Azure AI "
+    "solutions using Azure OpenAI, Azure AI Search, Azure Vision, Azure Storage, Azure App Service, and Azure Key "
+    "Vault. Architected production-grade RAG pipelines using Azure AI Search (hybrid BM25 + vector search) and "
+    "LangChain, improving domain-specific query accuracy. Orchestrated agentic AI workflows with LangGraph, enabling "
+    "autonomous decision-making across multi-step, multi-tool pipelines. Used Google Vertex AI Studio to integrate "
+    "Gemini, Imagen, and Veo models into Python workflows. Applied prompt engineering techniques (chain-of-thought, "
+    "few-shot, structured outputs) for recipe generation, caption automation, and content personalization. Deployed "
+    "FastMCP-based MCP servers on Azure App Service so LLMs can call external tools and business APIs in a "
+    "standardised way. Implemented ML solutions end-to-end, from data collection and labelling to training, "
+    "evaluation, and deployment as API-accessible services, including Logistic Regression, Random Forest, and "
+    "XGBoost multi-class classifiers built with Scikit-learn.",
+    "SKILLS: Programming Languages: Python. Generative AI: LLMs (GPT, Gemini, Claude, Llama), RAG, Prompt "
+    "Engineering, Agentic AI, MCP. Agentic AI and LLM Systems: LLM Agents, Multi-Agent Systems, Tool Calling, "
+    "Function Calling, Agent Orchestration with LangGraph, MCP (Model Context Protocol) Servers. Frameworks and "
+    "Libraries: FastAPI, Flask, LangChain, LangGraph, Azure Agent Framework, NumPy, Pandas, Scikit-learn, FastMCP. "
+    "Backend and APIs: FastAPI, Flask, REST APIs, Pydantic. Background Processing and Caching: Celery, Redis, "
+    "asynchronous task processing, task queues. Machine Learning: Linear Regression, Logistic Regression, Decision "
+    "Trees, Random Forest, XGBoost. Cloud Platforms: Microsoft Azure (Azure OpenAI, AI Foundry, AI Search, Vision, "
+    "App Services, Storage) and Google Cloud (Google Gemini Enterprise Agent Platform). Databases: MySQL, MongoDB, "
+    "Vector Databases (FAISS, ChromaDB, Azure AI Search). DevOps and Tools: Azure DevOps, Azure Repos, Git, GitHub, "
+    "VS Code, GitHub Copilot, Cursor.",
+    "EDUCATION: Bachelor of Technology in Electronics and Communication Engineering (B.Tech ECE), VSM College of "
+    "Engineering, Ramachandrapuram. CERTIFICATIONS: Microsoft Certified: Azure Fundamentals (AZ-900) and Microsoft "
+    "Certified: Azure AI Fundamentals (AI-900).",
 ]
 
 
